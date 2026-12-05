@@ -1,0 +1,49 @@
+{
+  "dataset_filename": "processed_train.csv",
+  "feature_columns": [
+    "amount_log1p",
+    "hour_sin",
+    "hour_cos",
+    "weekday_sin",
+    "weekday_cos",
+    "category"
+  ],
+  "split": {
+    "strategy": "chronological",
+    "training_rows": 1037340,
+    "validation_rows": 259335,
+    "training_end": "2020-03-06 07:15:17",
+    "validation_start": "2020-03-06 07:16:43"
+  },
+  "validation_prevalence": 0.005930553145545337,
+  "detectors": {
+    "isolation_forest": {
+      "fit_rows": 1037340,
+      "n_estimators": 200,
+      "ranking_metrics": {
+        "roc_auc": 0.8062465662277302,
+        "pr_auc_average_precision": 0.026157017297042343
+      }
+    },
+    "local_outlier_factor": {
+      "fit_rows": 10000,
+      "n_neighbors": 35,
+      "ranking_metrics": {
+        "roc_auc": 0.8528486287481376,
+        "pr_auc_average_precision": 0.031135119162848474
+      }
+    },
+    "dbscan": {
+      "fit_rows": 5000,
+      "eps": 1.4177249027973537,
+      "min_samples": 10,
+      "cluster_count": 1,
+      "noise_fraction": 0.0188,
+      "sample_fraud_count": 22,
+      "noise_fraud_count": 7,
+      "fraud_recall_in_noise": 0.3181818181818182,
+      "fraud_rate_in_noise": 0.07446808510638298,
+      "evaluation_note": "Exploratory training-sample clustering only; labels were used for post-fit enrichment, not for DBSCAN fitting."
+    }
+  }
+}

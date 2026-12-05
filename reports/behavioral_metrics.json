@@ -1,0 +1,57 @@
+{
+  "dataset_filename": "processed_train.csv",
+  "profile_key": "HMAC-SHA256 of synthetic card ID; raw ID not retained",
+  "profile_method": {
+    "minimum_history": 5,
+    "maximum_history": 200,
+    "frequency_window_hours": 1,
+    "components": [
+      "two-sided empirical amount deviation",
+      "historical hour rarity",
+      "historical category rarity",
+      "upper-tail rarity of prior one-hour transaction count"
+    ],
+    "aggregate": "maximum component deviation; an uncalibrated 0-100 index, not a probability"
+  },
+  "split": {
+    "strategy": "chronological",
+    "training_rows": 1037340,
+    "validation_rows": 259335,
+    "training_end": "2020-03-06 07:15:17+00:00",
+    "validation_start": "2020-03-06 07:16:43+00:00"
+  },
+  "training_cold_start_rate": 0.0,
+  "validation_cold_start_rows": 95,
+  "validation_cold_start_rate": 0.00036632155320338557,
+  "validation_evaluable_rows": 259240,
+  "validation_coverage": 0.9996336784467966,
+  "validation_prevalence": 0.005930553145545337,
+  "validation_component_ranking_metrics": {
+    "amount_deviation": {
+      "roc_auc": 0.8131862394557461,
+      "pr_auc_average_precision": 0.05178332778665082
+    },
+    "hour_deviation": {
+      "roc_auc": 0.5000078252462881,
+      "pr_auc_average_precision": 0.0062489187949095575
+    },
+    "category_deviation": {
+      "roc_auc": 0.4907986595554721,
+      "pr_auc_average_precision": 0.00968024033739584
+    },
+    "frequency_deviation": {
+      "roc_auc": 0.7201824910875054,
+      "pr_auc_average_precision": 0.03697099310597715
+    },
+    "behavior_deviation_score": {
+      "roc_auc": 0.7325665777451484,
+      "pr_auc_average_precision": 0.03130473605659727
+    }
+  },
+  "profile_count": 983,
+  "limitations": [
+    "The dataset and profile identifiers are synthetic; this does not establish real-customer behavior.",
+    "The deviation index is not probability-calibrated and should not be combined with classifier probabilities yet.",
+    "Profile metrics use labels only after behavior scores have been generated."
+  ]
+}
